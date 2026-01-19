@@ -22,7 +22,7 @@ export class Library {
   list() {
     return this.db
       .prepare("SELECT * FROM clips ORDER BY updated DESC,id DESC")
-      .all() as Clip[];
+      .all() as unknown as Clip[];
   }
   save(c: Omit<Clip, "updated">) {
     if (

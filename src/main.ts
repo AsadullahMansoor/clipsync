@@ -10,7 +10,7 @@ import { Library } from "./store";
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     const library = new Library(join(app.getPath("userData"), "library.db"));
     const win = new BrowserWindow({
       width: 1320,
@@ -40,7 +40,7 @@ else
       "CommandOrControl+Shift+Space",
       show,
     );
-    let last = library.enabled ? clipboard.readText() : "";
+    let last = library.enabled ? await clipboard.readText() : "";
     ipcMain.handle("read", () => ({
       clips: library.list(),
       enabled: library.enabled,
@@ -48,18 +48,18 @@ else
     }));
     ipcMain.handle("save", (_, c) => library.save(c));
     ipcMain.handle("remove", (_, id) => library.remove(id));
-    ipcMain.handle("copy", (_, text) => {
-      clipboard.writeText(text);
+    ipcMain.handle("copy", async (_, text) => {
+      await clipboard.writeText(text);
       last = text;
     });
-    ipcMain.handle("capture", (_, on) => {
-      last = on ? clipboard.readText() : "";
+    ipcMain.handle("capture", async (_, on) => {
+      last = on ? await clipboard.readText() : "";
       library.enabled = on === true;
     });
-    const timer = setInterval(() => {
+    const timer = setInterval(async () => {
       if (!library.enabled) return;
-      const text = clipboard.readText();
-      if (text !== last) {
+      const text = await clipboard.readText();
+      if (!win.isDestroyed() && library.enabled && text !== last) {
         last = text;
         if (library.capture(text)) win.webContents.send("change", false);
       }
