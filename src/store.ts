@@ -31,7 +31,7 @@ export class Library {
       c.body.length > 50000 ||
       !c.title.trim() ||
       c.title.length > 100 ||
-      !c.space.trim() ||
+      !c.space.replaceAll(",", "").trim() ||
       c.space.length > 40 ||
       !Number.isSafeInteger(c.id)
     )
@@ -40,7 +40,10 @@ export class Library {
       c.title.trim(),
       c.body,
       c.kind,
-      c.space.trim(),
+      c.space
+        .trim()
+        .replace(/^,+|,+$/g, "")
+        .trim(),
       Number(!!c.pinned),
       Date.now(),
     ];

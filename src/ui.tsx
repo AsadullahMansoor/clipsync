@@ -59,13 +59,21 @@ function App() {
     [alpha, sort] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const reload = async () => set(await api.read());
-  const spaces = [...new Set(clips.map((c) => c.space))].sort();
+  const pendingDelete = useRef(0);
+  const memberships = (s: string) =>
+    s
+      .split(",")
+      .map((x) => x.trim())
+      .filter(Boolean);
+  const spaces = [
+    ...new Set(clips.flatMap((c) => memberships(c.space))),
+  ].sort();
   const match = (c: Clip, f: string) =>
     f === "All clips" ||
     (f === "Pinned"
       ? !!c.pinned
       : f.startsWith("/")
-        ? c.space === f.slice(1)
+        ? memberships(c.space).includes(f.slice(1))
         : c.kind === f);
   const index = useMemo(
     () =>
@@ -332,7 +340,13 @@ function App() {
                 <button title="Edit" onClick={() => edit(c)}>
                   <Pencil />
                 </button>
-                <button title="Delete" onClick={() => open("Delete clip?")}>
+                <button
+                  title="Delete"
+                  onClick={() => {
+                    pendingDelete.current = c.id;
+                    open("Delete clip?");
+                  }}
+                >
                   <Trash2 />
                 </button>
               </div>
@@ -416,7 +430,7 @@ function App() {
                 edit(null);
               }
               if (modal === "Delete clip?" && c) {
-                await api.remove(c.id);
+                await api.remove(pendingDelete.current);
                 reset();
               }
               if (modal === "Enable capture?") await api.capture(true);
@@ -464,7 +478,7 @@ function App() {
                     </select>
                   </label>
                   <label>
-                    Workspace
+                    Workspaces (comma separated)
                     <input
                       required
                       pattern=".*\S.*"
@@ -508,14 +522,17 @@ function App() {
                     Close dialog or clear search · Esc
                   </>
                 ) : modal === "Delete clip?" ? (
-                  "This permanently removes the selected clip from your library."
+                  "This permanently removes the selected clip from every workspace."
                 ) : (
                   "While ClipSync runs, new clipboard text including passwords and tokens may be saved in plain text on this device. Inbox keeps up to 300 unpinned clips. Click Capturing to pause."
                 )}
               </p>
             )}
             <button
-              disabled={!!draft && !draft.body.trim()}
+              disabled={
+                !!draft &&
+                (!draft.body.trim() || !memberships(draft.space).length)
+              }
               className="primary"
             >
               {draft
@@ -533,4 +550,3 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
-
