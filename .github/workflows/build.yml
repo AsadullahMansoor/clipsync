@@ -18,6 +18,16 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run package -- --publish never
+      - name: Test packaged Windows app
+        if: runner.os == 'Windows'
+        env:
+          CLIPSYNC_BINARY: ${{ github.workspace }}/release/win-unpacked/ClipSync.exe
+        run: node tests/desktop.mjs
+      - name: Test packaged Linux app
+        if: runner.os == 'Linux'
+        env:
+          CLIPSYNC_BINARY: ${{ github.workspace }}/release/linux-unpacked/clipsync
+        run: xvfb-run -a node tests/desktop.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: ClipSync-${{ matrix.os }}
