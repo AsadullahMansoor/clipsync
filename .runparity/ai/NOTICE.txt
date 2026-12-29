@@ -1,0 +1,13 @@
+Runparity AI inference assets
+
+MiniLM · sentence-transformers/all-MiniLM-L6-v2
+Quantized ONNX model and vocabulary, Apache License 2.0 (Apache-2.0.txt)
+https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9
+onnx/model_quantized.onnx is distributed as minilm.onnx. The weights and vocab.txt are unmodified.
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+
+ONNX Runtime Web 1.22.0 by Microsoft, MIT (ORT-LICENSE.txt and ThirdPartyNotices.txt)
+https://www.npmjs.com/package/onnxruntime-web/v/1.22.0
+dist/ort.wasm.bundle.min.mjs is distributed as runtime.mjs.
+dist/ort-wasm-simd-threaded.wasm is distributed as runtime.wasm.
+dist/ort-wasm-simd-threaded.mjs is distributed under its original name.

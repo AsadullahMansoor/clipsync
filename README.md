@@ -2,6 +2,12 @@
 
 A local clipboard manager and snippet organizer for Windows and Linux.
 
+## Test integrity
+
+[RunParity checks](https://github.com/AsadullahMansoor/clipsync/actions/workflows/runparity-integrity.yml) compare the Node library tests against a reviewed JUnit baseline on pushes and pull requests. Packaged desktop checks remain separate. [View published runs](https://runparity.vercel.app/monitor.html#repo=AsadullahMansoor/clipsync).
+
+On a flagged run, local MiniLM suggests explanations in the Actions summary. Successful pushes also exercise the model on an isolated, simulated rename. Only real results enter the dashboard. No cloud AI key is used. See [setup and model options](.runparity/README.md).
+
 ![ClipSync showing a TypeScript snippet, workspace filters and fuzzy search](docs/library.png)
 
 Press **Ctrl + Shift + Space** while ClipSync is running to bring up search from another app. Type part of a title, command, snippet or workspace, use the arrow keys to select a result and press **Enter** to copy it.

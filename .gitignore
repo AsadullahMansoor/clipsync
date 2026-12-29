@@ -4,3 +4,6 @@ release/
 *.log
 *.db*
 .env*
+rp-reports/
+runparity-result.json
+.runparity/__pycache__/

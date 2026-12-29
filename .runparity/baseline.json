@@ -1,0 +1,17 @@
+{
+  "schema": "runparity.baseline.v1",
+  "tests": [
+    [
+      "test",
+      "editing moves a clip between workspaces and preserves the original text"
+    ],
+    [
+      "test",
+      "history ignores blank, duplicate and oversized clipboard text"
+    ],
+    [
+      "test",
+      "pinned items survive the Inbox limit"
+    ]
+  ]
+}
